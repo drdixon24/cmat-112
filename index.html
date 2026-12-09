@@ -623,7 +623,7 @@ window.addEventListener("unhandledrejection", ev => diag("Page error: " + ((ev.r
 const SITE_MODE = null;
 /* One class per site. Each class has its own website at ../cmat-NNN/. A topic from another class opens on that class's site. */
 const SITE_COURSE = "112";
-const SITE_CLASSES = ["104", "105", "106", "107", "109", "110", "111", "112"];
+const SITE_CLASSES = ["104", "105", "106", "107", "109", "110", "111", "112", "113"];
 function siteOf(c) { return "../cmat-" + c + "/"; }
 function otherSite(c, place) { location.href = siteOf(c) + "#" + (S.mode === "t" ? "tutor" : "student") + "-" + place; }
 /* Links to one place: #student-cmat111-g04 opens that topic, #student-cmat111-g04-practice opens it at that part,
@@ -795,7 +795,7 @@ function extras(t) {
 /* ===================================================================== block rendering */
 /* Easier reading, CMAT 107 first: a long paragraph is cut into chunks of one or two sentences, and the long parts
    of a topic page fold into dropdowns. Nothing is cut inside math, a tag, or bold or italic words. */
-const COMPACT = new Set(["104", "105", "106", "107", "109", "110", "111", "112"]);   // every lab course (started as the CMAT 107 pilot)
+const COMPACT = new Set(["104", "105", "106", "107", "109", "110", "111", "112", "113"]);   // every lab course (started as the CMAT 107 pilot)
 function compactCourse(c) { return COMPACT.has(String(c || "")); }
 function chunkPara(h) {
   const sents = []; let cur = "", math = false, depth = 0;
@@ -1773,7 +1773,7 @@ function themeSw() {
   return `<div class="themesw" role="group" aria-label="Screen colors"><span class="small muted">Screen:</span>${[["light", "Light", "Light screen"], ["dark", "Dark", "Dark screen"], ["auto", "Auto", "Same as my device"]].map(([m, l, ti]) => `<button class="tsw${cur === m ? " on" : ""}" data-act="theme" data-v="${m}" aria-pressed="${cur === m}" title="${ti}">${l}</button>`).join("")}</div>`;
 }
 /* ===================================================================== practice exams (CMAT 107 first) */
-const EXAMPRAC = new Set(["104", "105", "106", "107", "109", "110", "111", "112"]);
+const EXAMPRAC = new Set(["104", "105", "106", "107", "109", "110", "111", "112", "113"]);
 const EX = {mode: "drill", scope: "all", type: "mix", cur: null, test: null, lastTid: null, loading: false, err: null};
 function examBlocks(c) {   // Exam 1, Exam 2, ... then the final, which covers every topic taught
   const names = courseGroups(c).map(g => g.name).filter(n => /^Exam \d/.test(n)).map(n => n.replace(/ and Final$/, ""));
@@ -2235,7 +2235,7 @@ function closeSheet() { $("#layer").innerHTML = ""; }
 /* A 6-character code names one exact screen: course, guide, section, card, and the practice problem
    on it. The student reads it to the tutor; the tutor types it and lands on the same screen with the
    answers beside it. The last character is a check, so a typo is caught instead of opening the wrong page. */
-const SC_COURSES = ["104", "105", "106", "107", "109", "110", "111", "112"];
+const SC_COURSES = ["104", "105", "106", "107", "109", "110", "111", "112", "113"];
 const SC_ALPHA = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";   // 31 symbols: never 0, 1, O, I or L
 const SC_RADIX = [8, 64, 6, 16, 8, 48];              // course, guide, section, card, problem type + 1 (0 = none), problem
 function screenFields() {
